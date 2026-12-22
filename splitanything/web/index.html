@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SplitAnything</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<svg id="lenses" width="0" height="0" aria-hidden="true"></svg>
+
+<div id="island" class="island" role="status" aria-live="polite" hidden>
+  <span class="island-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle id="ring" cx="18" cy="18" r="15" pathLength="100"/></svg></span>
+  <span class="island-text"><b id="island-title"></b><small id="island-sub"></small></span>
+  <button id="island-cancel" class="island-btn" type="button">Stop</button>
+</div>
+
+<main id="app">
+  <section id="home" class="screen">
+    <div class="home-top">
+      <h1>Hear every voice<br>on its own.</h1>
+      <p>Drop in an acapella or a song. Get up to six vocal parts, plus the chords.</p>
+    </div>
+    <label id="drop" class="drop glass" tabindex="0">
+      <input id="file" type="file" accept=".wav,.mp3,.flac,.mpeg,.mpg,.mpga,.mp2,audio/wav,audio/mpeg,audio/flac,video/mpeg">
+      <span class="drop-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span class="drop-text"><b>Choose a file</b><small>or drag it here · WAV, MP3, FLAC, MPEG</small></span>
+    </label>
+    <div id="library" class="library" hidden>
+      <h2>Recent projects</h2>
+      <ul id="projects"></ul>
+    </div>
+    <p id="hw" class="hw"></p>
+  </section>
+
+  <section id="work" class="screen" hidden>
+    <div class="work-mid">
+      <p id="work-pct" class="work-pct">0</p>
+      <h2 id="work-stage">Getting ready</h2>
+      <p id="work-detail"></p>
+      <ol id="work-steps" class="steps"></ol>
+    </div>
+    <button id="work-cancel" class="pill glass" type="button">Stop</button>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <header class="bar">
+      <button id="back" class="round glass" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="bar-title"><h2 id="r-name"></h2><p id="r-meta"></p></div>
+      <button id="export" class="pill tint" type="button">Export</button>
+    </header>
+
+    <div class="stage" id="stage" aria-label="Chord timeline">
+      <div class="lane" id="lane"></div>
+      <div class="needle" aria-hidden="true"></div>
+      <div class="now"><span id="now-roman"></span><strong id="now-chord">—</strong><span id="now-notes"></span></div>
+    </div>
+
+    <div class="tabs-row">
+      <div class="seg glass" id="tabs" role="tablist" data-value="voices">
+        <button role="tab" data-v="voices" type="button">Voices</button>
+        <button role="tab" data-v="chords" type="button">Chords</button>
+      </div>
+      <div class="seg glass small" id="names" data-value="letters" aria-label="Note names">
+        <button data-v="letters" type="button">C D E</button>
+        <button data-v="solfege" type="button">Do Re Mi</button>
+      </div>
+    </div>
+
+    <div class="panes">
+      <div class="pane" id="pane-voices"><ul id="stems" class="stems"></ul><ul id="notes" class="notes"></ul></div>
+      <div class="pane" id="pane-chords" hidden>
+        <div class="chord-head"><div id="key" class="key"></div><button id="copy" class="pill glass" type="button">Copy list</button></div>
+        <h3>Chord progressions</h3><div id="progs" class="progs"></div>
+        <h3>All chords</h3><ol id="chord-list" class="chord-list"></ol>
+      </div>
+    </div>
+
+    <div class="dock glass" id="dock">
+      <button id="play" class="play" type="button" aria-label="Play">
+        <svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/><g class="i-pause"><rect x="6.5" y="4.5" width="4" height="15" rx="1.4"/><rect x="13.5" y="4.5" width="4" height="15" rx="1.4"/></g></svg>
+      </button>
+      <time id="t-now">0:00</time>
+      <div id="scrub" class="slider scrub" role="slider" tabindex="0" aria-label="Position"></div>
+      <time id="t-end">0:00</time>
+    </div>
+  </section>
+</main>
+
+<div id="scrim" class="scrim" hidden></div>
+<div id="sheet" class="sheet glass-thick" role="dialog" aria-modal="true" hidden><div class="grab"></div><div id="sheet-body"></div></div>
+<div id="dropveil" hidden><b>Drop it here</b></div>
+<div id="toast" class="toast glass-thick" role="alert" hidden></div>
+<script src="motion.js"></script>
+<script src="wall.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

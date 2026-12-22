@@ -1,0 +1,13 @@
+# PyTorch is installed separately (CUDA or CPU build), see README.
+av==19.1.0
+einops==0.8.2
+fastapi==0.168.4
+lameenc==1.9.0
+numpy==2.5.5
+python-multipart==0.0.37
+pywebview==6.2.1
+rotary-embedding-torch==0.9.2
+scipy==1.18.1
+soundfile==0.14.0
+soxr==1.2.0
+uvicorn==0.58.0
